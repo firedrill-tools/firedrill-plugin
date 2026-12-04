@@ -1,8 +1,8 @@
 {
   "name": "firedrill",
   "displayName": "Firedrill",
-  "version": "1.0.2",
-  "description": "Simulate AI agents with controlled dependencies, useful scenarios and saved evidence through Firedrill's remote MCP connection.",
+  "version": "1.0.3",
+  "description": "Simulation platform for AI agents. Your coding agent sets up and runs simulations of the AI agent you are building, then reads the report.",
   "author": {
     "name": "Firedrill",
     "email": "support@firedrill.run",
@@ -13,5 +13,11 @@
   "icon": "./.claude-plugin/icon.png",
   "repository": "https://github.com/firedrill-tools/firedrill-plugin",
   "license": "MIT",
-  "keywords": ["firedrill", "agent-simulation", "agent-testing", "simulation-evidence"]
+  "keywords": [
+    "firedrill",
+    "ai-agent-simulation",
+    "ai-agent-testing",
+    "simulation",
+    "mcp"
+  ]
 }

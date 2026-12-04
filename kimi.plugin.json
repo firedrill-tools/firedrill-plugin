@@ -1,13 +1,19 @@
 {
   "name": "firedrill",
-  "version": "1.0.1",
-  "description": "Simulate AI agents with Firedrill. Coding agents prepare scenarios, synthetic dependencies and saved evidence on your behalf. Free to use; browser authorization required.",
+  "version": "1.0.2",
+  "description": "Simulation platform for AI agents. Your coding agent sets up and runs simulations of the AI agent you are building, then reads the report.",
   "homepage": "https://firedrill.run/agents",
   "license": "MIT",
-  "keywords": ["firedrill", "agent-simulation", "agent-testing", "evaluation"],
+  "keywords": [
+    "firedrill",
+    "ai-agent-simulation",
+    "ai-agent-testing",
+    "simulation",
+    "mcp"
+  ],
   "interface": {
     "displayName": "Firedrill",
-    "shortDescription": "Simulate AI agents and inspect saved evidence",
+    "shortDescription": "Simulate the AI agent you are building",
     "developerName": "Firedrill",
     "websiteURL": "https://firedrill.run/agents"
   },

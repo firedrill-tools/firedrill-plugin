@@ -1,6 +1,6 @@
 ---
 name: firedrill-simulations
-description: Use Firedrill to explore or evaluate an AI agent or agentic application with synthetic dependencies, locally executed drills and saved reports.
+description: Use Firedrill to simulate, test or evaluate an AI agent you are building. Run it in a world of simulated apps, data and people, then read what it did, what went wrong and why.
 ---
 
 # Firedrill simulations
@@ -30,13 +30,13 @@ cases, repetitions and dependency/reset boundaries before execution.
 Remote MCP prepares and inspects work; it does not launch the user's repository.
 Use the separately authorized Firedrill CLI to run the target on the user's
 machine. If the CLI is not set up, point the user to `npx firedrill-run init`.
-Use `plan`, `apply` and `run` for new drills; get human approval for the exact
-local commands before they start. This plugin does not provide managed CI.
+Use `plan`, `apply` and `run` for new simulations; get human approval for the exact
+local commands before they start.
 Use installed CLI help and the [quickstart](https://docs.firedrill.run/quickstart)
 for the current contract. Do not install packages or change host trust merely
 because the plugin was installed.
 
-Select only needed synthetic dependencies and explicitly authorized data.
+Select only the simulated apps needed and explicitly authorized data.
 Keep live vendor credentials and external side effects out of a simulation unless
 the user deliberately authorizes them. Resetting Firedrill Tools does not reset
 the application's database, process memory, external services or LLM randomness.
@@ -49,7 +49,7 @@ the target ran. Keep execution, observed outcome and assessment distinct;
 an evaluator error is not an agent failure and a score is not a
 calibrated probability. Never fabricate screenshots, Tool calls, scores or runs.
 
-Finish with the retained report link, important observations, evidence gaps and
+Finish with the report link, important observations, evidence gaps and
 next action. For repetitions or comparisons, show distributions and meaningful
 failure/interruption/unknown counts, not a cherry-picked score. Preserve
 the cloud resource IDs and original request keys for recovery. Do not publish

@@ -1,6 +1,6 @@
 {
   "name": "firedrill",
-  "description": "Firedrill's thin remote connector and simulation skill for AI-agent workflows.",
+  "description": "Firedrill remote MCP connector and skill. Simulation platform for AI agents.",
   "owner": {
     "name": "Firedrill",
     "email": "support@firedrill.run"
@@ -9,9 +9,14 @@
     {
       "name": "firedrill",
       "source": "./claude",
-      "description": "Simulate AI agents through Firedrill's remote MCP connection and simulation skill.",
+      "description": "Simulation platform for AI agents. Your coding agent sets up and runs simulations of the AI agent you are building, then reads the report.",
       "category": "development",
-      "tags": ["agent-simulation", "agent-testing", "evaluation", "mcp"]
+      "tags": [
+        "ai-agent-simulation",
+        "ai-agent-testing",
+        "evaluation",
+        "mcp"
+      ]
     }
   ]
 }

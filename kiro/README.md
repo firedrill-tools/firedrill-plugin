@@ -12,7 +12,7 @@ for the intended Firedrill organization. No token or model key belongs in chat.
 This power declares one Streamable HTTP remote and contains no executable,
 install hook, bundled credential or automatic tool-approval rule.
 
-You can start on Firedrill's Free plan; your application's model costs are separate.
+Your application's model costs are separate.
 The remote connector prepares simulations and inspects reports. Execution of
 your application uses the separately authorized Firedrill CLI on your machine.
 See the [quickstart](https://docs.firedrill.run/quickstart) for the
@@ -24,4 +24,4 @@ Support: [support@firedrill.run](mailto:support@firedrill.run).
 [Privacy](https://firedrill.run/privacy) · [Terms](https://firedrill.run/terms).
 
 The thin power is covered by this repository's [MIT license](../LICENSE).
-Firedrill's service, CLI and SDKs remain separately licensed and closed source.
+Firedrill's service and CLI remain separately licensed and closed source.
