@@ -1,12 +1,21 @@
 {
   "name": "firedrill",
-  "version": "1.0.1",
-  "description": "Explore agent behavior with Firedrill simulations, synthetic dependencies, and saved evidence. Free to use; account authorization required.",
-  "author": { "name": "Firedrill", "email": "support@firedrill.run" },
+  "version": "1.0.2",
+  "description": "Simulation platform for AI agents. Your coding agent sets up and runs simulations of the AI agent you are building, then reads the report.",
+  "author": {
+    "name": "Firedrill",
+    "email": "support@firedrill.run"
+  },
   "homepage": "https://firedrill.run/agents",
   "repository": "https://github.com/firedrill-tools/firedrill-plugin",
   "license": "MIT",
-  "keywords": ["firedrill", "agent-simulation", "agent-testing", "evaluation"],
+  "keywords": [
+    "firedrill",
+    "ai-agent-simulation",
+    "ai-agent-testing",
+    "simulation",
+    "mcp"
+  ],
   "skills": "./skills/",
   "mcpServers": "./mcp.json"
 }

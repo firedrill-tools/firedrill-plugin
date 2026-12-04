@@ -1,7 +1,7 @@
 {
   "name": "firedrill",
-  "version": "1.0.1",
-  "description": "Simulate AI agents with Firedrill. Prepare scenarios, synthetic tools and data, and inspect saved evidence on the user's behalf. Free to use; browser authorization required.",
+  "version": "1.0.2",
+  "description": "Simulation platform for AI agents. Your coding agent sets up and runs simulations of the AI agent you are building, then reads the report.",
   "mcpServers": {
     "firedrill": {
       "httpUrl": "https://mcp.firedrill.run"

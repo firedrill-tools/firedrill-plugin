@@ -1,13 +1,13 @@
 # Firedrill plugin
 
 Connect your coding agent to [Firedrill](https://firedrill.run/agents), a
-simulation platform for AI agents. Your coding agent can prepare and operate
-simulations of the AI agent you're building on your behalf. Explore its behavior,
-run useful scenarios, and inspect saved evidence. Testing and assessment are optional;
-observation and demonstrations are valid simulations too.
+simulation platform for AI agents. Your coding agent can set up and run
+simulations of the AI agent you're building: a world of simulated apps, data and
+people. Then it reads the report: what your agent did, what went wrong and why.
 
-**You can start on Firedrill's Free plan.** Your application's model costs remain
-separate. An account and human authorization are required.
+You can [try a live world without signing up](https://firedrill.run/try). Your
+application's model costs are separate. Connecting a coding agent needs an
+account and your approval in the browser.
 
 ## Connect
 
@@ -104,11 +104,11 @@ no key belongs in this repository or in the agent's conversation.
 Try asking:
 
 > Use Firedrill to explore this application's behavior. Inspect its entry point,
-> propose useful scenarios, and start with one real simulation. Show me the saved
+> propose useful scenarios, and start with one real simulation. Show me the
 > report and explain what was actually observed.
 
-Remote MCP can prepare simulations, manage authorized synthetic dependencies,
-and inspect reports. It cannot execute your local repository. To run your actual
+Remote MCP can prepare simulations, choose simulated apps and starting data,
+and read reports. It cannot execute your local repository. To run your actual
 application locally, use the Firedrill CLI. The short CLI
 setup command, run from the application's repository, is:
 
@@ -117,9 +117,8 @@ npx firedrill-run init
 ```
 
 CLI sign-in is separate from the MCP host's OAuth session. Choose the same
-intended organization. For a new drill, use the CLI's `plan`, `apply` and `run`
-flow. The person reviews the exact local plan before it runs. This connector
-does not provide a managed CI runner. [Read the quickstart](https://docs.firedrill.run/quickstart).
+intended organization. For a new simulation, use the CLI's `plan`, `apply` and `run`
+flow. The person reviews the exact local plan before it runs. [Read the quickstart](https://docs.firedrill.run/quickstart).
 
 ## Data and permissions
 
@@ -131,7 +130,7 @@ runtime dependencies are included in this plugin.
 Actions through the connection are scoped to the chosen organization and
 workspace. Register the target with a metadata-only descriptor; never upload
 its source or credentials. A separately approved custom tool upload contains
-only that tool's package and synthetic seed. Local execution stays on your machine.
+only that tool's package and starting data. Local execution stays on your machine.
 Review Firedrill's
 [privacy policy](https://firedrill.run/privacy) and
 [terms](https://firedrill.run/terms).
@@ -140,7 +139,7 @@ Review Firedrill's
 
 The connector manifests, instructions and skill **in this repository only** are
 MIT licensed. Firedrill is a closed-source service. This license does not apply
-to its backend, CLI, SDKs, other repositories, or branding. Free service access
-and open-source licensing are separate; service access is governed by its terms.
+to its backend, CLI, other repositories, or branding. Service access is
+governed by its terms.
 
 Support: [support@firedrill.run](mailto:support@firedrill.run).
