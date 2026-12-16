@@ -1,19 +1,18 @@
 {
   "name": "firedrill",
-  "version": "1.0.2",
-  "description": "Simulation platform for AI agents. Your coding agent sets up and runs simulations of the AI agent you are building, then reads the report.",
+  "version": "2.0.0",
+  "description": "Firedrill MCP server: test your web app with AI users who use it in real browsers and report what happened. Plugins now live in firedrill-tools/firedrill-skills.",
   "author": {
     "name": "Firedrill",
     "email": "support@firedrill.run"
   },
-  "homepage": "https://firedrill.run/agents",
+  "homepage": "https://firedrill.run",
   "repository": "https://github.com/firedrill-tools/firedrill-plugin",
   "license": "MIT",
   "keywords": [
     "firedrill",
-    "ai-agent-simulation",
-    "ai-agent-testing",
-    "simulation",
+    "ai-users",
+    "web-app-testing",
     "mcp"
   ]
 }
