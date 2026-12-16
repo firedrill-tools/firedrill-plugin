@@ -1,6 +1,6 @@
 {
   "name": "firedrill",
-  "description": "Firedrill remote MCP connector and skill. Simulation platform for AI agents.",
+  "description": "Firedrill MCP server. Plugins now live in firedrill-tools/firedrill-skills.",
   "owner": {
     "name": "Firedrill",
     "email": "support@firedrill.run"
@@ -9,12 +9,12 @@
     {
       "name": "firedrill",
       "source": "./claude",
-      "description": "Simulation platform for AI agents. Your coding agent sets up and runs simulations of the AI agent you are building, then reads the report.",
+      "description": "Firedrill MCP server: test your web app with AI users who use it in real browsers and report what happened. Plugins now live in firedrill-tools/firedrill-skills.",
       "category": "development",
       "tags": [
-        "ai-agent-simulation",
-        "ai-agent-testing",
-        "evaluation",
+        "firedrill",
+        "ai-users",
+        "web-app-testing",
         "mcp"
       ]
     }

@@ -1,145 +1,43 @@
-# Firedrill plugin
+# Firedrill plugin (retired repository)
 
-Connect your coding agent to [Firedrill](https://firedrill.run/agents), a
-simulation platform for AI agents. Your coding agent can set up and run
-simulations of the AI agent you're building: a world of simulated apps, data and
-people. Then it reads the report: what your agent did, what went wrong and why.
+[Firedrill](https://firedrill.run) tests web apps with AI users. Each AI user has its own
+persona and goal, uses your app in a real browser, on localhost or a deployed address, and
+reports what happened, with evidence and next steps. Results are simulated behaviour, not
+measured human behaviour, and there is no pass or fail.
 
-You can [try a live world without signing up](https://firedrill.run/try). Your
-application's model costs are separate. Connecting a coding agent needs an
-account and your approval in the browser.
+The Firedrill skill and coding-agent plugins now live in
+[firedrill-tools/firedrill-skills](https://github.com/firedrill-tools/firedrill-skills).
+This repository described an earlier Firedrill product and is no longer updated.
 
-## Connect
-
-If you're new to Firedrill, [sign in to the web app](https://app.firedrill.run/signin)
-and create or choose a workspace first. Use that workspace's organization
-when authorizing the MCP connection.
-
-This repository contains a remote MCP connector and one simulation skill.
-It does not install or run a local MCP server, application, or shell hook.
-
-The remote connection is:
-
-```json
-{
-  "mcpServers": {
-    "firedrill": {
-      "type": "http",
-      "url": "https://mcp.firedrill.run"
-    }
-  }
-}
-```
-
-Install the plugin using your host's plugin installation flow. Cursor reads
-`.cursor-plugin/plugin.json` and `mcp.json`; Grok Build reads
-`.grok-plugin/plugin.json` and `.mcp.json`. Marketplace approval is separate
-from this public source repository; do not assume a listing exists yet.
-
-For Claude Code v2.1.292 or later, use its native plugin manager:
+## Set up your coding agent
 
 ```sh
-claude plugin install firedrill --marketplace firedrill-tools/firedrill-plugin
+npx -y @firedrill-run/cli setup
 ```
 
-This installs the remote connector and simulation skill together. To keep the
-installation specific to the current project, append `--scope project`.
-On older versions, use these two commands:
+It adds Firedrill to Claude Code, Codex, Grok Build (Cursor) and VS Code. Or install by hand:
 
 ```sh
-claude plugin marketplace add firedrill-tools/firedrill-plugin
+npx skills add firedrill-tools/firedrill-skills
+claude plugin marketplace add firedrill-tools/firedrill-skills
 claude plugin install firedrill@firedrill --scope project
 ```
-Restart Claude Code, open `/mcp`, and use its native sign-in action for the
-Firedrill connection. Review the intended organization in the browser.
-Installation does not authorize an account, approve tool calls, or run a
-simulation. Direct installation is separate from Anthropic directory approval.
 
-For Gemini CLI, use its native extension manager:
+If you installed the plugin from this repository, remove it and install the one above.
 
-```sh
-gemini extensions install https://github.com/firedrill-tools/firedrill-plugin
-```
+## MCP server
 
-Review the extension's remote MCP connection before confirming. Reload Gemini
-CLI, then use `/mcp auth firedrill` to complete browser authorization. The extension
-uses Streamable HTTP and includes the simulation skill; it has no executable,
-install hook, bundled credential, or blanket tool-approval rule. Gallery indexing
-is separate from direct installation and is not guaranteed by this command.
+The hosted MCP server is at `https://mcp.firedrill.run` (Streamable HTTP, sign-in in the
+browser, no API key). The manifests left in this repository only add that server, for clients
+that installed from here (Gemini CLI, Kiro, OpenCode, Kimi, Grok Build).
 
-For Kimi Code, use its native plugin manager:
+## Links
 
-```text
-/plugins install https://github.com/firedrill-tools/firedrill-plugin
-/reload
-```
-
-The plugin declares one remote MCP connection and the same simulation skill.
-Use `/mcp-config login firedrill` to complete browser sign-in when prompted.
-Review and approve the intended Firedrill organization; never paste a token into
-chat. Direct installation is separate from Kimi's curated marketplace approval.
-
-For Kiro, open **Powers → Add Custom Power → Import power from GitHub** and use:
-
-```text
-https://github.com/firedrill-tools/firedrill-plugin/tree/main/kiro
-```
-
-The `kiro/` power uses the Agent Plugins format. Its Streamable HTTP manifest
-is separate from the other hosts' configuration formats.
-Review the remote connection and complete Kiro's MCP browser authorization.
-Direct import does not mean the power has been accepted into Kiro's registry.
-
-For OpenCode, merge the native remote entry in
-[`opencode/opencode.json`](./opencode/opencode.json) into your application's
-configuration, then run `opencode mcp auth firedrill` from that application
-directory. The [OpenCode guide](./opencode/README.md) includes safe setup,
-optional skills, inspection and removal. This uses OpenCode's native remote
-support, not an executable hook plugin.
-
-After installation, use your host's native MCP sign-in action and approve the
-intended Firedrill organization in the browser. The host stores OAuth credentials;
-no key belongs in this repository or in the agent's conversation.
-
-Try asking:
-
-> Use Firedrill to explore this application's behavior. Inspect its entry point,
-> propose useful scenarios, and start with one real simulation. Show me the
-> report and explain what was actually observed.
-
-Remote MCP can prepare simulations, choose simulated apps and starting data,
-and read reports. It cannot execute your local repository. To run your actual
-application locally, use the Firedrill CLI. The short CLI
-setup command, run from the application's repository, is:
-
-```sh
-npx firedrill-run init
-```
-
-CLI sign-in is separate from the MCP host's OAuth session. Choose the same
-intended organization. For a new simulation, use the CLI's `plan`, `apply` and `run`
-flow. The person reviews the exact local plan before it runs. [Read the quickstart](https://docs.firedrill.run/quickstart).
-
-## Data and permissions
-
-The connector uses `https://mcp.firedrill.run`. OAuth metadata directs your
-host to Firedrill's WorkOS-backed authorization service. No static credentials,
-environment-file readers, telemetry scripts, lifecycle hooks, binaries, or
-runtime dependencies are included in this plugin.
-
-Actions through the connection are scoped to the chosen organization and
-workspace. Register the target with a metadata-only descriptor; never upload
-its source or credentials. A separately approved custom tool upload contains
-only that tool's package and starting data. Local execution stays on your machine.
-Review Firedrill's
-[privacy policy](https://firedrill.run/privacy) and
-[terms](https://firedrill.run/terms).
+- Web app: [app.firedrill.run](https://app.firedrill.run)
+- Docs: [docs.firedrill.run](https://docs.firedrill.run), including
+  [Connect a coding agent](https://docs.firedrill.run/agents/setup)
+- CLI: [`@firedrill-run/cli`](https://www.npmjs.com/package/@firedrill-run/cli) (command `firedrill`)
 
 ## License
 
-The connector manifests, instructions and skill **in this repository only** are
-MIT licensed. Firedrill is a closed-source service. This license does not apply
-to its backend, CLI, other repositories, or branding. Service access is
-governed by its terms.
-
-Support: [support@firedrill.run](mailto:support@firedrill.run).
+See [LICENSE](LICENSE).
